@@ -77,7 +77,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;f
       <option value="Mayo">Mayo 2026</option>
       <option value="Junio">Junio 2026</option>
       <option value="Septiembre">Septiembre 2026</option>
-      <option value="Octubre" selected>Octubre 2026</option>
+      <option value="Octubre">Octubre 2026</option>
+      <option value="Noviembre" selected>Noviembre 2026</option>
     </select>
   </div>
 </div>
@@ -189,6 +190,16 @@ var DB = {
     aseg:{},
     hrC:[98,307,512,326,183,167,139,565,201,151,94,48], hrE:[40,143,317,197,94,97,72,161,116,82,49,25],
     dC:[0,299,1429,632,418,13], dE:[0,127,683,365,215,3]
+  },
+  Noviembre: {
+    total:2837, answer:2446, noAnswer:187, voicemail:184, busy:7, invalid:11,
+    durGt45:1053, dur1_15:213, dur31_45:812, dur16_30:368, encP1:1427, encP2:1385,
+    p1:{1:87,2:13,3:11,4:17,5:55,6:22,7:87,8:240,9:895},
+    p2:{1:84,2:15,3:10,4:11,5:46,6:23,7:77,8:209,9:910},
+    svc:{},
+    aseg:{},
+    hrC:[0,472,293,127,566,411,669,91,55,53,55,45], hrE:[0,308,153,72,328,232,155,52,27,31,39,30],
+    dC:[21,488,195,548,402,1183], dE:[4,333,121,296,184,489]
   }
 };
 var HORAS = ['8:00','9:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
@@ -218,7 +229,7 @@ function getMes() { return el('selMes').value; }
 function getData() {
   var m = getMes();
   if(m !== 'all') return DB[m];
-  var meses = [DB.Mayo, DB.Junio, DB.Septiembre, DB.Octubre];
+  var meses = [DB.Mayo, DB.Junio, DB.Septiembre, DB.Octubre, DB.Noviembre];
   function add(k){ return meses.reduce(function(s,x){return s+x[k];},0); }
   function addD(arr){ var r={}; [1,2,3,4,5,6,7,8,9].forEach(function(k){r[k]=arr.reduce(function(s,o){return s+(o[k]||0);},0);}); return r; }
   function mergeObjs(objs,fn){
@@ -418,9 +429,9 @@ function render() {
     if(m==='all'){
       cc.style.display='';
       mkC('ch-npscomp','line',
-        {labels:['Mayo 2026','Junio 2026','Sep 2026','Oct 2026'], datasets:[
-          {label:'NPS P2',data:[calcNPS(DB.Mayo.p2).nps,calcNPS(DB.Junio.p2).nps,calcNPS(DB.Septiembre.p2).nps,calcNPS(DB.Octubre.p2).nps],borderColor:'#F78805',backgroundColor:'rgba(247,136,5,.08)',borderWidth:2.5,pointBackgroundColor:'#F78805',pointRadius:7,fill:true,tension:.35},
-          {label:'NPS P1',data:[calcNPS(DB.Mayo.p1).nps,calcNPS(DB.Junio.p1).nps,calcNPS(DB.Septiembre.p1).nps,calcNPS(DB.Octubre.p1).nps],borderColor:'#6EC1E4',backgroundColor:'rgba(110,193,228,.08)',borderWidth:2.5,pointBackgroundColor:'#6EC1E4',pointRadius:7,fill:true,tension:.35}
+        {labels:['Mayo 2026','Junio 2026','Sep 2026','Oct 2026','Nov 2026'], datasets:[
+          {label:'NPS P2',data:[calcNPS(DB.Mayo.p2).nps,calcNPS(DB.Junio.p2).nps,calcNPS(DB.Septiembre.p2).nps,calcNPS(DB.Octubre.p2).nps,calcNPS(DB.Noviembre.p2).nps],borderColor:'#F78805',backgroundColor:'rgba(247,136,5,.08)',borderWidth:2.5,pointBackgroundColor:'#F78805',pointRadius:7,fill:true,tension:.35},
+          {label:'NPS P1',data:[calcNPS(DB.Mayo.p1).nps,calcNPS(DB.Junio.p1).nps,calcNPS(DB.Septiembre.p1).nps,calcNPS(DB.Octubre.p1).nps,calcNPS(DB.Noviembre.p1).nps],borderColor:'#6EC1E4',backgroundColor:'rgba(110,193,228,.08)',borderWidth:2.5,pointBackgroundColor:'#6EC1E4',pointRadius:7,fill:true,tension:.35}
         ]},
         {responsive:true,maintainAspectRatio:false,
          plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false,callbacks:{label:function(c){return ' '+c.dataset.label+': '+sign(c.parsed.y)+c.parsed.y;}}}},
